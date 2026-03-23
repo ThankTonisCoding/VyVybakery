@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Bảng điều khiển - Admin";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: var(--accent-dark);"><i class="fa-solid fa-gauge me-2"></i> Tổng quan</h2>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary p-4 rounded-4 shadow-sm border-0" style="background: linear-gradient(135deg, #7F00FF, #E100FF);">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-cart-shopping fa-3x me-3 opacity-50"></i>
+                    <div>
+                        <h5 class="mb-0 text-white-50">Tổng Đơn Hàng</h5>
+                        <h2 class="fw-bold mb-0">@ViewBag.TotalOrders</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white p-4 rounded-4 shadow-sm border-0" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-money-bill-wave fa-3x me-3 opacity-50"></i>
+                    <div>
+                        <h5 class="mb-0 text-white-50">Doanh Thu</h5>
+                        <h2 class="fw-bold mb-0">@ViewBag.TotalRevenue?.ToString("N0") đ</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white p-4 rounded-4 shadow-sm border-0" style="background: linear-gradient(135deg, #FFB75E, #ED8F03);">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-box-open fa-3x me-3 opacity-75"></i>
+                    <div>
+                        <h5 class="mb-0 text-white-50">Số Bánh Hiện Có</h5>
+                        <h2 class="fw-bold text-white mb-0">@ViewBag.TotalProducts</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <a href="/Admin/Products" class="card text-decoration-none shadow-sm h-100 p-4 border-0" style="border-radius: 20px; transition: 0.3s;">
+                <h4 class="fw-bold text-dark"><i class="fa-solid fa-cake-candles me-2 pb-1" style="color: var(--accent);"></i> Quản lý Bánh</h4>
+                <p class="text-muted mt-2">Thêm, sửa, xoá và cập nhật trạng thái/giá cả các loại bánh trong hệ thống cửa hàng.</p>
+                <div class="text-end mt-auto fw-bold" style="color: var(--accent);">Truy cập <i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="/Admin/Orders" class="card text-decoration-none shadow-sm h-100 p-4 border-0" style="border-radius: 20px; transition: 0.3s;">
+                <h4 class="fw-bold text-dark"><i class="fa-solid fa-clipboard-list me-2" style="color: #20c997;"></i> Quản lý Đơn hàng</h4>
+                <p class="text-muted mt-2">Theo dõi và cập nhật trạng thái các đơn hàng gửi đến nhanh chóng.</p>
+                <div class="text-end mt-auto fw-bold" style="color: var(--accent);">Truy cập <i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+        </div>
+    </div>
+</div>

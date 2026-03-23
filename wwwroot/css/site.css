@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #FFB6C1;
+  --primary-light: #FADADD;
+  --accent: #FF69B4;
+  --accent-dark: #D2042D;
+  --bg-color: #FEFCF3;
+  --text-dark: #333333;
+  --text-light: #777777;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--accent) !important;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-dark) !important;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  border-radius: 20px;
+  padding: 8px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+}
+
+.btn-outline-primary {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 182, 193, 0.5);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-light), #ffffff);
+  padding: 80px 0;
+  border-radius: 0 0 30px 30px;
+  margin-bottom: 40px;
+}
+
+.hero-title {
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 20px;
+}
+
+.badge-sweet {
+  background-color: var(--primary);
+  color: var(--text-dark);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+
+footer {
+  background-color: var(--primary-light);
+  padding: 40px 0 20px;
+  margin-top: 60px;
+  border-radius: 30px 30px 0 0;
+}

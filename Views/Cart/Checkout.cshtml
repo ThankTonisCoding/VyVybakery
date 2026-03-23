@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+                <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                    <h3 class="fw-bold mb-0" style="color: var(--accent-dark);"><i class="fa-solid fa-truck-fast me-2"></i> Thông tin giao hàng</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-info border-0 rounded-3 mb-4 d-flex align-items-center" style="background-color: var(--primary-light); color: var(--accent-dark);">
+                        <i class="fa-solid fa-circle-info fs-4 me-3"></i> 
+                        <div>
+                            Tổng thanh toán của bạn là: <strong class="fs-5 ms-1">@ViewBag.Total?.ToString("N0") VNĐ</strong>
+                        </div>
+                    </div>
+
+                    <form asp-controller="Cart" asp-action="Checkout" method="post">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Địa chỉ nhận bánh cụ thể <span class="text-danger">*</span></label>
+                            <textarea name="shippingAddress" class="form-control bg-light border-0 py-3" rows="3" placeholder="Ví dụ: Số 123, đường ABC, Phường X, Quận Y, TP.HCM" required></textarea>
+                            <div class="form-text mt-2"><i class="fa-solid fa-shield-halved me-1"></i> Thông tin của bạn được bảo mật an toàn.</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted mb-3">Phương thức thanh toán <span class="text-danger">*</span></label>
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <input type="radio" class="btn-check" name="paymentMethod" id="cod" value="COD" checked autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100 py-4 rounded-4 fw-bold d-flex flex-column align-items-center payment-card" for="cod">
+                                        <i class="fa-solid fa-hand-holding-dollar fs-2 mb-2"></i>
+                                        <span>Thanh toán tiền mặt<br><small class="fw-normal">(Nhận hàng trả tiền)</small></span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="radio" class="btn-check" name="paymentMethod" id="bank" value="BankTransfer" autocomplete="off">
+                                    <label class="btn btn-outline-primary w-100 py-4 rounded-4 fw-bold d-flex flex-column align-items-center payment-card" for="bank">
+                                        <i class="fa-solid fa-building-columns fs-2 mb-2"></i>
+                                        <span>Chuyển khoản<br><small class="fw-normal">(Thẻ nội địa / QRCode)</small></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold py-3 shadow-sm" style="font-size: 1.1rem;">Xác nhận đặt hàng <i class="fa-solid fa-check ms-2"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .payment-card {
+        transition: all 0.2s;
+        border-width: 2px;
+    }
+    .btn-check:checked + .payment-card {
+        background-color: var(--primary-light);
+        color: var(--accent-dark);
+        border-color: var(--accent);
+        transform: scale(1.02);
+    }
+</style>

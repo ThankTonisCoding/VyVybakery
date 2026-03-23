@@ -1,0 +1,93 @@
+@model IEnumerable<VyVyStore.Models.Product>
+@{
+    ViewData["Title"] = "Trang chủ";
+    var categories = ViewBag.Categories as IEnumerable<VyVyStore.Models.Category>;
+    var bestsellers = ViewBag.Bestsellers as IEnumerable<VyVyStore.Models.Product>;
+}
+
+<div class="hero-section text-center text-md-start px-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-5 mb-md-0">
+                <span class="badge-sweet mb-3 d-inline-block px-3 py-2"><i class="fa-solid fa-star text-warning"></i> Tiệm Bánh Tốt Nhất 2026</span>
+                <h1 class="hero-title display-4 fw-bolder">Ngọt Ngào Từng<br><span style="color: var(--accent);">Khoảnh Khắc</span></h1>
+                <p class="lead mb-4 text-secondary">Khám phá thế giới bánh kem tươi mát, được làm thủ công mỗi ngày bằng cả trái tim tại VyVy bakery shop. Mang niềm vui đến từng bữa tiệc của bạn!</p>
+                <a href="/Products" class="btn btn-primary justify-content-center btn-lg px-5 py-3 rounded-pill shadow-sm"><i class="fa-solid fa-gift me-2"></i> Đặt bánh ngay</a>
+                <div class="mt-4 gap-3 d-flex align-items-center justify-content-center justify-content-md-start">
+                    <div class="d-flex -space-x-2">
+                        <img class="rounded-circle border border-2 border-white" style="width: 40px; height: 40px; margin-right: -10px;" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50" alt="Avatar">
+                        <img class="rounded-circle border border-2 border-white" style="width: 40px; height: 40px; margin-right: -10px" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=50" alt="Avatar">
+                        <img class="rounded-circle border border-2 border-white" style="width: 40px; height: 40px;" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50" alt="Avatar">
+                    </div>
+                    <span class="text-muted small fw-bold">+1000 khách hàng hài lòng</span>
+                </div>
+            </div>
+            <div class="col-md-6 text-center position-relative">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Delicious Cake" class="img-fluid rounded-circle shadow-lg border border-5 border-white" style="width: 450px; height: 450px; object-fit: cover; animation: float 6s ease-in-out infinite;">
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (categories != null && categories.Any())
+{
+    <div class="container mb-5 mt-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h3 class="fw-bold m-0" style="color: var(--accent-dark);">Danh mục nổi bật</h3>
+            <a href="/Products" class="text-decoration-none fw-bold" style="color: var(--accent);">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4 justify-content-center">
+            @foreach (var cat in categories)
+            {
+                <div class="col-6 col-md-3">
+                    <a href="/Products?categoryId=@cat.CategoryID" class="text-decoration-none text-dark">
+                        <div class="card h-100 text-center p-4 border-0 bg-white" style="border-radius:25px; transition: 0.3s; transform-origin: center;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; background-color: var(--bg-color); color: var(--accent);">
+                                <i class="fa-solid fa-cake-candles fa-2x"></i>
+                            </div>
+                            <h5 class="fw-bold mb-1">@cat.CategoryName</h5>
+                            <small class="text-muted">Khám phá</small>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (bestsellers != null && bestsellers.Any())
+{
+    <div class="container mb-5 py-4">
+        <h3 class="fw-bold mb-4 text-center" style="color: var(--accent-dark);">Bestseller - Bán Chạy Nhất</h3>
+        <p class="text-center text-muted mb-5">Những món bánh được yêu thích nhất bởi khách hàng của VyVy</p>
+        <div class="row g-4">
+            @foreach (var item in bestsellers)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius: 20px;">
+                        <a href="/Products/Details/@item.ProductID">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://images.unsplash.com/photo-1464349095431-e9a21285e5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" : item.ImageUrl)" class="card-img-top" style="border-radius: 20px 20px 0 0;" alt="@item.ProductName">
+                        </a>
+                        <div class="card-body d-flex flex-column p-4">
+                            <a href="/Products/Details/@item.ProductID" class="text-decoration-none"><h5 class="card-title fw-bold" style="color: var(--text-dark);">@item.ProductName</h5></a>
+                            <p class="text-muted small flex-grow-1"><i class="fa-solid fa-tag me-1 text-light"></i>@item.Category?.CategoryName</p>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="fw-bold fs-5" style="color: var(--accent-dark);">@item.Price.ToString("N0") VNĐ</span>
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                    <input type="hidden" name="productId" value="@item.ProductID" />
+                                    <button type="submit" class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--accent); border: none;">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<style>
+@Html.Raw("@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }")
+</style>

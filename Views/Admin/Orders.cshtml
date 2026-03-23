@@ -1,0 +1,78 @@
+@model IEnumerable<VyVyStore.Models.Order>
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0" style="color: var(--accent-dark);"><i class="fa-solid fa-clipboard-list me-2"></i> Thông tin Đơn hàng</h2>
+    </div>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-muted">
+                        <tr>
+                            <th class="ps-4 py-3">Mã Đơn</th>
+                            <th class="py-3">Khách hàng</th>
+                            <th class="py-3">Ngày Đặt</th>
+                            <th class="py-3">Tổng Tiền</th>
+                            <th class="py-3">Trạng thái</th>
+                            <th class="pe-4 py-3 text-end">Cập nhật</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold">#@item.OrderID.ToString("D5")</td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold text-dark">@item.User?.FullName</span>
+                                        <span class="small text-muted" style="max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="@item.ShippingAddress">@item.ShippingAddress</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted small">@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="fw-bold" style="color: var(--accent-dark);">@item.TotalAmount.ToString("N0") đ</td>
+                                <td>
+                                    @if(item.OrderStatus == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark px-3 rounded-pill py-2">Chờ xử lý</span>
+                                    }
+                                    else if(item.OrderStatus == "Processing")
+                                    {
+                                        <span class="badge bg-info text-dark px-3 rounded-pill py-2">Đang làm bánh</span>
+                                    }
+                                    else if(item.OrderStatus == "Shipped")
+                                    {
+                                        <span class="badge bg-primary px-3 rounded-pill py-2">Đang giao</span>
+                                    }
+                                    else if(item.OrderStatus == "Completed")
+                                    {
+                                        <span class="badge bg-success px-3 rounded-pill py-2">Hoàn thành</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary px-3 rounded-pill py-2">@item.OrderStatus</span>
+                                    }
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <form method="post" action="#" class="d-inline-flex gap-2 align-items-center">
+                                        <select class="form-select border-0 bg-light rounded-pill px-3" style="width: auto; min-width: 130px;">
+                                            <option value="Pending" selected="@(item.OrderStatus == "Pending")">Chờ xử lý</option>
+                                            <option value="Processing" selected="@(item.OrderStatus == "Processing")">Làm bánh</option>
+                                            <option value="Shipped" selected="@(item.OrderStatus == "Shipped")">Giao hàng</option>
+                                            <option value="Completed" selected="@(item.OrderStatus == "Completed")">Hoàn thành</option>
+                                        </select>
+                                        <button type="button" class="btn btn-primary rounded-circle shadow-sm" style="width:40px;height:40px;line-height:24px;" title="Cập nhật"><i class="fa-solid fa-floppy-disk"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

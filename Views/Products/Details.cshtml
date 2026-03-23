@@ -1,0 +1,60 @@
+@model VyVyStore.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row bg-white p-4 p-md-5 shadow-sm rounded-4">
+        <div class="col-md-6 mb-4 mb-md-0 text-center">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" : Model.ImageUrl)" 
+                 class="img-fluid rounded-4 shadow" alt="@Model.ProductName" style="max-height: 500px; object-fit: cover; border: 5px solid var(--primary-light);">
+        </div>
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <div class="mb-2">
+                <span class="badge bg-light text-dark fw-bold border border-secondary px-3 py-2 rounded-pill"><i class="fa-solid fa-tag me-2" style="color: var(--accent);"></i>@Model.Category?.CategoryName</span>
+                @if(Model.StockQuantity > 0 || true)
+                {
+                    <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill ms-2"><i class="fa-solid fa-check-circle me-1"></i> Còn hàng</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger bg-opacity-10 text-danger fw-bold px-3 py-2 rounded-pill ms-2"><i class="fa-solid fa-xmark-circle me-1"></i> Hết hàng</span>
+                }
+            </div>
+            
+            <h1 class="fw-bolder mt-3 mb-3 display-5" style="color: var(--accent-dark);">@Model.ProductName</h1>
+            <h2 class="fw-bold mb-4" style="color: var(--accent);">@Model.Price.ToString("N0") VNĐ</h2>
+            
+            <div class="mb-4 text-muted" style="line-height: 1.8; font-size: 1.1rem;">
+                @if(string.IsNullOrEmpty(Model.Description))
+                {
+                    <p>Bánh kem mềm mịn, thơm ngon với nguyên liệu tuyệt hảo được lựa chọn kỹ càng. Tự hào mang đến hương vị 100% tự nhiên không chất bảo quản.</p>
+                }
+                else
+                {
+                    <p>@Model.Description</p>
+                }
+            </div>
+            
+            <hr class="mb-4 opacity-25">
+
+            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-flex align-items-end gap-3">
+                <input type="hidden" name="productId" value="@Model.ProductID" />
+                <div style="width: 120px;">
+                    <label class="form-label fw-bold text-muted small">Số lượng</label>
+                    <input type="number" name="quantity" value="1" min="1" max="50" class="form-control form-control-lg text-center rounded-pill border-2" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 flex-grow-1 shadow-sm d-flex align-items-center justify-content-center fw-bold" style="height: 48px;">
+                    <i class="fa-solid fa-cart-plus me-2 fs-5"></i> Thêm vào giỏ hàng
+                </button>
+            </form>
+            
+            <div class="mt-4 pt-4 border-top">
+                <div class="d-flex gap-4 text-muted small">
+                    <div class="d-flex align-items-center"><i class="fa-solid fa-truck-fast fs-4 me-2" style="color: var(--primary);"></i> Giao hàng hoả tốc 2h</div>
+                    <div class="d-flex align-items-center"><i class="fa-solid fa-cake-candles fs-4 me-2" style="color: var(--primary);"></i> Tươi mới mỗi ngày</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
