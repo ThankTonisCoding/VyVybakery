@@ -28,15 +28,20 @@ namespace VyVyStore.Controllers
             _orderService = orderService;
         }
 
+        private static readonly JsonSerializerOptions _jsonOptions = new JsonSerializerOptions
+        {
+            ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles
+        };
+
         private List<CartItem> GetCartItems()
         {
             var sessionData = HttpContext.Session.GetString("Cart");
-            return string.IsNullOrEmpty(sessionData) ? new List<CartItem>() : JsonSerializer.Deserialize<List<CartItem>>(sessionData);
+            return string.IsNullOrEmpty(sessionData) ? new List<CartItem>() : JsonSerializer.Deserialize<List<CartItem>>(sessionData, _jsonOptions);
         }
 
         private void SaveCartItems(List<CartItem> cart)
         {
-            HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
+            HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart, _jsonOptions));
         }
 
         public IActionResult Index()

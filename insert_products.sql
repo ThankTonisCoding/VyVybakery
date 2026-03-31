@@ -1,0 +1,17 @@
+INSERT INTO Products (CategoryID, ProductName, Description, Price, StockQuantity, ImageUrl, IsActive) VALUES
+(1, 'Bánh Kem Sô Cô La Rừng Đen', 'Đậm đà hương sô cô la, xen lẫn trái anh đào chua ngọt và kem tươi béo ngậy.', 450000, 10, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600', 1),
+(1, 'Bánh Trái Cây Thập Cẩm Mùa Hè', 'Bánh kem vani phủ đầy dâu tây, việt quất và xoài chín mọng.', 400000, 8, 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600', 1),
+(1, 'Bánh Kem Macaron Ngọt Ngào', 'Trang trí cực kỳ bắt mắt với những chiếc bánh macaron đủ màu sắc bên trên.', 520000, 5, 'https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=600', 1),
+(1, 'Bánh Tiramisu Ổ Tròn Kỷ Niệm', 'Phiên bản bánh sinh nhật cực lớn của bánh tiramisu truyền thống.', 480000, 7, 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600', 1),
+(1, 'Bánh Kem Cà Phê Hạnh Nhân', 'Cốt bánh phủ một lớp xốt cà phê đặc biệt với rất nhiều hạnh nhân nướng thơm phức.', 380000, 10, 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600', 1),
+(1, 'Bánh Sinh Nhật Red Velvet', 'Sắc đỏ lãng mạn cùng vị phô mai mềm tan lôi cuốn.', 420000, 12, 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600', 1),
+(1, 'Bánh Kem Phô Mai Việt Quất', 'Bánh sinh nhật siêu mềm với cốt cheese béo ngậy trộn mứt việt quất chua ngọt.', 500000, 5, 'https://images.unsplash.com/photo-1606313564200-e7534d0b0b8c?w=600', 1),
+(1, 'Bánh Bông Lan Trứng Muối Lõi Phô Mai', 'Kết hợp hoàn hảo giữa vị mặn của trứng muối và sốt phô mai tan chảy siêu ngon.', 350000, 15, 'https://images.unsplash.com/photo-1579306194872-64d3b7bac4c2?w=600', 1),
+(2, 'Croissant Sừng Bò Bơ Pháp', 'Bánh mì ngàn lớp thơm lừng mùi bơ, xốp giòn rụm bên ngoài.', 45000, 30, 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600', 1),
+(2, 'Bánh Tart Trứng Bồ Đào Nha', 'Tart trứng đế mỏng giòn, nhân kem trứng nướng xém mặt beo béo.', 25000, 50, 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600', 1),
+(2, 'Bánh Muffin Việt Quất', 'Muffin mềm xốp được nướng với rất nhiều hạt việt quất tươi.', 40000, 20, 'https://images.unsplash.com/photo-1605807646983-377bc5a76493?w=600', 1),
+(2, 'Donut Phủ Sô Cô La', 'Bánh donut chiên mềm rưới sô cô la dày cộm và rắc kẹo màu.', 35000, 25, 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=600', 1),
+(2, 'Bánh Su Kem Vani Hokkaido (Hộp 4 cái)', 'Vỏ mỏng dai nhân đầy ắp kem tươi vani lạnh mát lành.', 60000, 15, 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600', 1),
+(2, 'Bánh Cuộn Trà Xanh', 'Cốt bánh cuộn mềm dai như bông, thoảng hương matcha Nhật.', 45000, 20, 'https://images.unsplash.com/photo-1579372785545-d4ed603417eb?w=600', 1),
+(2, 'Bánh Ngọt Phô Mai Nướng Basque', 'Cheesecake nướng với phần vỏ xém đen caramel đặc trưng quyến rũ.', 75000, 10, 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=600', 1),
+(2, 'Bánh Mì Hoa Cúc Pháp', 'Bánh mì bơ hoa cúc đan bím thơm thoang thoảng mùi cam.', 95000, 12, 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600', 1);
