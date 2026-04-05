@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nội dung Nghiên cứu | AI EduResearch</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-brain"></i> AI EduResearch
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Giới thiệu Đề tài</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="research.html">Nội dung Nghiên cứu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Thư viện</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header text-center">
+        <div class="container relative z-1">
+            <h1 class="display-5 fw-bold mb-3">Nội dung & Kết quả</h1>
+            <p class="lead w-75 mx-auto text-white-50">Phương pháp luận, quy trình triển khai và những kết quả đáng chú ý đã đạt được.</p>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="container py-5 my-4">
+        
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-5 justify-content-center reveal" id="research-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active px-4 py-2 rounded-pill" id="method-tab" data-bs-toggle="tab" data-bs-target="#method" type="button" role="tab">Phương pháp</button>
+            </li>
+            <li class="nav-item mx-2" role="presentation">
+                <button class="nav-link px-4 py-2 rounded-pill" id="result-tab" data-bs-toggle="tab" data-bs-target="#result" type="button" role="tab">Kết quả Phân tích</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-4 py-2 rounded-pill" id="conclusion-tab" data-bs-toggle="tab" data-bs-target="#conclusion" type="button" role="tab">Kết luận</button>
+            </li>
+        </ul>
+
+        <div class="tab-content reveal" id="research-tabContent">
+            <!-- Phương pháp Tab -->
+            <div class="tab-pane fade show active" id="method" role="tabpanel">
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="p-4 bg-light rounded-4 h-100 border border-1 border-white shadow-sm">
+                            <i class="fa-solid fa-clipboard-question fa-3x text-accent mb-3"></i>
+                            <h5 class="fw-bold">Nghiên cứu Định lượng</h5>
+                            <p class="text-muted small">Phát phiếu khảo sát dạng Likert-scale cho 500 học sinh để đánh giá tần suất sử dụng ChatGPT và Copilot.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-light rounded-4 h-100 border border-1 border-white shadow-sm">
+                            <i class="fa-solid fa-comments fa-3x text-accent mb-3"></i>
+                            <h5 class="fw-bold">Khảo sát Định tính</h5>
+                            <p class="text-muted small">Phỏng vấn sâu (In-depth Interview) với 20 Giảng viên/Giáo viên môn Toán & Ngữ Văn.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-light rounded-4 h-100 border border-1 border-white shadow-sm">
+                            <i class="fa-solid fa-vial fa-3x text-accent mb-3"></i>
+                            <h5 class="fw-bold">Thực nghiệm </h5>
+                            <p class="text-muted small">Tổ chức lớp học thực nghiệm sử dụng AI Tutor trong vòng 4 tuần để theo dõi sự cải thiện điểm số.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết quả Tab -->
+            <div class="tab-pane fade" id="result" role="tabpanel">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0 text-center">
+                        <!-- Simulate a Chart / Graph with an image -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Data Chart" class="img-fluid rounded-4 shadow-sm border border-2 border-white">
+                        <p class="small text-muted mt-2">Biểu đồ thể hiện mức độ tương tác của học sinh trước và sau khi có AI.</p>
+                    </div>
+                    <div class="col-lg-6 ps-lg-5">
+                        <h4 class="fw-bold mb-4">Các phát hiện chính</h4>
+                        <div class="d-flex mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 40px; height: 40px;">75%</div>
+                            <div>
+                                <h6 class="fw-bold">Cải thiện độ tập trung</h6>
+                                <p class="text-muted small">Học sinh trong nhóm thực nghiệm cho thấy mức duy trì sự chú ý tăng vọt nhờ vào trợ lý AI tương tác theo thời gian thực.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 40px; height: 40px;">60%</div>
+                            <div>
+                                <h6 class="fw-bold">Tiết kiệm thời gian chấm bài</h6>
+                                <p class="text-muted small">Giáo viên giảm được 60% thời gian cho các bài kiểm tra trắc nghiệm & tự luận đơn giản nhờ Auto-grading module.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kết luận Tab -->
+            <div class="tab-pane fade" id="conclusion" role="tabpanel">
+                <div class="p-5 bg-light rounded-4 text-center">
+                    <h4 class="fw-bold mb-4">Hướng phát triển tương lai</h4>
+                    <p class="text-muted w-75 mx-auto">Trí tuệ Nhân tạo không thay thế con người (giáo viên), mà nó đóng vai trò định hình lại cách chúng ta truyền đạt kiến thức. Trong tương lai, nhóm nghiên cứu mong muốn phát hành công cụ đánh giá năng lực AI Open-source mã nguồn mở dành riêng cho nền tảng giáo dục khu vực Đông Nam Á.</p>
+                    <a href="#" class="btn-primary-custom mt-3">Tải báo cáo PDF (1.2MB)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0 text-white-50">&copy; 2026 Nhóm Nghiên cứu AI Tại HUFLIT.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <style>
+        .nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+            background-color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-pills .nav-link { color: var(--text-dark); cursor: pointer; }
+    </style>
+</body>
+</html>

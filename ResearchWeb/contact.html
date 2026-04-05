@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ | AI EduResearch</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-brain"></i> AI EduResearch
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Giới thiệu Đề tài</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="research.html">Nội dung Nghiên cứu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Thư viện</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header text-center">
+        <div class="container relative z-1">
+            <h1 class="display-5 fw-bold mb-3">Liên hệ Nhóm Nghiên cứu</h1>
+            <p class="lead w-75 mx-auto text-white-50">Để lại phản hồi, thắc mắc hoặc yêu cầu quyền truy cập vào bộ dữ liệu gốc.</p>
+        </div>
+    </div>
+
+    <!-- Contact Form Section -->
+    <div class="container py-5 my-4">
+        <div class="row g-5">
+            <div class="col-lg-5 reveal">
+                <div class="bg-light p-5 rounded-4 h-100 border border-1 border-white shadow-sm">
+                    <h3 class="fw-bold mb-4" style="color: var(--primary);">Thông tin liên lạc</h3>
+                    <p class="text-muted mb-4">Bạn có câu hỏi hoặc muốn trao đổi chuyên môn? Đừng ngần ngại liên hệ với chúng tôi qua các kênh dưới đây.</p>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-white text-accent rounded-circle d-flex align-items-center justify-content-center shadow-sm me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                            <i class="fa-solid fa-location-dot fs-5"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Địa chỉ phòng Lab</h6>
+                            <p class="text-muted small mb-0">Phòng 401, Toà nhà Công nghệ, Đại học Ngoại ngữ - Tin học, TP. HCM</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-white text-accent rounded-circle d-flex align-items-center justify-content-center shadow-sm me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                            <i class="fa-solid fa-phone fs-5"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Điện thoại</h6>
+                            <p class="text-muted small mb-0">+84 123 456 789</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white text-accent rounded-circle d-flex align-items-center justify-content-center shadow-sm me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                            <i class="fa-solid fa-envelope fs-5"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Email</h6>
+                            <p class="text-muted small mb-0">aiedu@research.huflit.edu.vn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7 reveal" style="transition-delay: 0.2s;">
+                <h3 class="fw-bold mb-4">Gửi tin nhắn</h3>
+                <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Lời nhắn đã được gửi thành công.');">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label fw-bold small text-muted">Họ và tên</label>
+                            <input type="text" class="form-control py-2 shadow-none border-1" id="name" placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-bold small text-muted">Email liên lạc</label>
+                            <input type="email" class="form-control py-2 shadow-none border-1" id="email" placeholder="example@gmail.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label fw-bold small text-muted">Chủ đề</label>
+                        <select class="form-select py-2 shadow-none border-1" id="subject">
+                            <option value="1">Hợp tác nghiên cứu</option>
+                            <option value="2">Yêu cầu xin số liệu</option>
+                            <option value="3">Góp ý ứng dụng</option>
+                            <option value="4">Khác</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="form-label fw-bold small text-muted">Nội dung chi tiết</label>
+                        <textarea class="form-control shadow-none border-1" id="message" rows="5" placeholder="Bạn muốn nhắn nhủ điều gì..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary-custom w-100 border-0 py-3">Gửi yêu cầu <i class="fa-regular fa-paper-plane ms-2"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0 text-white-50">&copy; 2026 Nhóm Nghiên cứu AI Tại HUFLIT.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <style>
+        .form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 0.25rem rgba(46,104,245,0.25); }
+        .text-accent { color: var(--accent); }
+    </style>
+</body>
+</html>
